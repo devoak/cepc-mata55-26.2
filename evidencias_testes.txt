@@ -1,0 +1,28 @@
+OK  testes_sprint2.teste_cadastro_e_duplicidade_pb05_pb08
+OK  testes_sprint2.teste_validacoes_rn07_rn09
+OK  testes_sprint3.teste_cadastro_participante
+OK  testes_sprint3.teste_inscricao_regras
+OK  testes_sprint3.teste_validacoes_sistema
+OK  testes_sprint3.teste_status_e_vagas_rn08
+OK  testes_sprint3.teste_transmissao_rn07
+OK  testes_sprint4.teste_consultas_pb21_pb23
+OK  testes_sprint4.teste_cancelamento_admin_pb24_pb25
+OK  testes_sprint4.teste_cancelamento_proprio_pb22
+OK  testes_sprint4.teste_link_transmissao_pb26_pb27
+OK  testes_sprint5.teste_custos_por_categoria
+OK  testes_sprint5.teste_formatacao_reais
+OK  testes_sprint5.teste_evento_inexistente
+OK  testes_sprint6.teste_dados_basicos_pb31
+OK  testes_sprint6.teste_vagas_pb32
+OK  testes_sprint6.teste_evento_inexistente
+OK  testes_sprint6.teste_api_http_somente_leitura
+OK  testes_historias.teste_hu_a01_exposicao
+OK  testes_historias.teste_hu_a02_apresentacao
+OK  testes_historias.teste_hu_a03_oficina
+OK  testes_historias.teste_hu_a04_perfis
+OK  testes_historias.teste_hu_a05_programacao
+OK  testes_historias.teste_hu_a06_detalhes
+OK  testes_historias.teste_hu_a07_a08_participantes
+OK  testes_historias.teste_hu_a09_a10_inscricoes
+
+26 testes passaram.

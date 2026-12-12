@@ -1,7 +1,7 @@
 """Executa todos os casos de teste do projeto (PB38). Execute: python executar_testes.py"""
 import importlib
 
-MODULOS = ["testes_sprint3", "testes_sprint4", "testes_sprint5", "testes_sprint6"]
+MODULOS = ["testes_sprint2", "testes_sprint3", "testes_sprint4", "testes_sprint5", "testes_sprint6", "testes_historias"]
 
 total = 0
 for nome_modulo in MODULOS:

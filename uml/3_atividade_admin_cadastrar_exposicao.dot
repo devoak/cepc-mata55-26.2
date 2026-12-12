@@ -1,0 +1,26 @@
+digraph G { rankdir=TB; nodesep=0.35; ranksep=0.7; bgcolor=white; node [shape=plain, fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=10];
+label="Administrador: Cadastrar exposição (HU-A01)"; labelloc=t; fontname="Helvetica"; fontsize=14;
+node [shape=box, style="rounded,filled", fillcolor="#dbe8f6"];
+ini [shape=circle, label="", width=0.25, fillcolor=black]; fim [shape=doublecircle, label="", width=0.2, fillcolor=black];
+p [label="Escolher perfil Administrador"];
+c [label="Informar código"];
+u [shape=diamond, fillcolor="#fdf0d5", label="Código já usado?"];
+r [label="Informar recusa e motivo"];
+d [label="Informar título, data, duração,\ncapacidade, salas e obras"];
+v [shape=diamond, fillcolor="#fdf0d5", label="Dado válido?"];
+e [label="Explicar erro"];
+s [label="SistemaCEPC.cadastrar_evento()"];
+ok [label="Informar sucesso"];
+ini->p [label=""];
+p->c [label=""];
+c->u [label=""];
+u->r [label="sim"];
+u->d [label="não"];
+d->v [label=""];
+v->e [label="não"];
+e->d [label=""];
+v->s [label="sim"];
+s->ok [label=""];
+ok->fim [label=""];
+r->fim [label=""];
+}

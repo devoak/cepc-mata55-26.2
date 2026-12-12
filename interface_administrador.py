@@ -95,7 +95,9 @@ class InterfaceAdministrador:
             qtd_artistas = entrada.ler_inteiro_nao_negativo("Quantidade de artistas participantes: ")
 
             if entrada.ler_sim_nao("Haverá transmissão on-line? (S/N): "):
-                url = entrada.ler_texto_obrigatorio("Endereço eletrônico (URL) da transmissão: ")
+                url = entrada.ler_url(
+                    "Endereço eletrônico (URL) da transmissão: ", ApresentacaoOnline.url_valida
+                )
                 evento = ApresentacaoOnline(
                     codigo, titulo, data_realizacao, estilo, qtd_artistas, url, duracao, capacidade
                 )

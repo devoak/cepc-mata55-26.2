@@ -25,32 +25,25 @@ class Inscricao:
         if not isinstance(evento, Evento):
             raise TypeError("O evento da inscrição deve ser uma instância de Evento.")
 
-        self.codigo = codigo
+        if not isinstance(codigo, str) or not codigo.strip():
+            raise ValueError("O código da inscrição é obrigatório.")
+        self._codigo = codigo.strip().upper()  # somente leitura (RN01)
         self._participante = participante
         self._evento = evento
         # Se a data não for informada, usa a data do momento da inscrição (PB19)
-        self.data_inscricao = data_inscricao if data_inscricao is not None else date.today()
+        data = data_inscricao if data_inscricao is not None else date.today()
+        if not isinstance(data, date):
+            raise ValueError("A data da inscrição deve ser uma data válida.")
+        self._data_inscricao = data
         self._status = StatusInscricao.ATIVA
 
     @property
     def codigo(self):
         return self._codigo
 
-    @codigo.setter
-    def codigo(self, valor):
-        if not isinstance(valor, str) or not valor.strip():
-            raise ValueError("O código da inscrição é obrigatório.")
-        self._codigo = valor.strip().upper()
-
     @property
     def data_inscricao(self):
         return self._data_inscricao
-
-    @data_inscricao.setter
-    def data_inscricao(self, valor):
-        if not isinstance(valor, date):
-            raise ValueError("A data da inscrição deve ser uma data válida.")
-        self._data_inscricao = valor
 
     @property
     def participante(self):

@@ -1,5 +1,10 @@
 """Casos de teste das consultas externas do Sprint 6 (PB31 e PB32). Execute: python testes_sprint6.py"""
+import json
 from datetime import date
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+from api_externa import ServidorConsultaExterna
 
 from consulta_externa import ConsultaExterna
 from evento import ApresentacaoOnline, Oficina
@@ -50,6 +55,26 @@ def teste_evento_inexistente():
             assert "não foi encontrado" in str(erro)
         else:
             raise AssertionError("era esperado ValueError")
+
+
+def teste_api_http_somente_leitura():
+    s, _ = cenario()
+    servidor = ServidorConsultaExterna(s, porta=0)
+    servidor.iniciar()
+    try:
+        base = servidor.endereco
+        assert json.load(urlopen(base + "/eventos/o1"))["data_realizacao"] == "2026-05-10"
+        assert json.load(urlopen(base + "/eventos/O1/vagas")) == {"quantidade_vagas": 1, "existe_vaga": True}
+        assert "x.com" not in urlopen(base + "/eventos/M1").read().decode()
+        for requisicao, status in ((base + "/eventos/XX", 404), (Request(base + "/eventos/O1", method="DELETE"), 405)):
+            try:
+                urlopen(requisicao)
+            except HTTPError as erro:
+                assert erro.code == status
+            else:
+                raise AssertionError("era esperado erro HTTP")
+    finally:
+        servidor.parar()
 
 
 if __name__ == "__main__":

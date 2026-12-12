@@ -44,6 +44,15 @@ def ler_sim_nao(mensagem):
         print("Resposta inválida. Digite S para Sim ou N para Não.")
 
 
+def ler_url(mensagem, validador):
+    """Repete até receber um endereço eletrônico válido (HU-A02, RN07)."""
+    while True:
+        texto = input(mensagem).strip()
+        if validador(texto):
+            return texto
+        print("Endereço inválido. Informe uma URL iniciada por http:// ou https://.")
+
+
 def ler_email(mensagem, validador):
     """Lê um e-mail e repete até que `validador(email)` aceite o formato."""
     while True:

@@ -5,7 +5,9 @@ class Participante:
     """
 
     def __init__(self, codigo, nome, email, telefone):
-        self.codigo = codigo
+        if not isinstance(codigo, str) or not codigo.strip():
+            raise ValueError("O código do participante é obrigatório.")
+        self._codigo = codigo.strip().upper()  # somente leitura (RN01)
         self.nome = nome
         self.email = email
         self.telefone = telefone
@@ -14,12 +16,6 @@ class Participante:
     @property
     def codigo(self):
         return self._codigo
-
-    @codigo.setter
-    def codigo(self, valor):
-        if not isinstance(valor, str) or not valor.strip():
-            raise ValueError("O código do participante é obrigatório.")
-        self._codigo = valor.strip().upper()
 
     @property
     def nome(self):

@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
-from datetime import date
+from datetime import date, datetime
+from urllib.parse import urlparse
 
 
 class Evento(ABC):
@@ -11,22 +12,18 @@ class Evento(ABC):
         duracao=0,
         capacidade_maxima=0,
     ):
-        self.codigo = codigo
+        if not isinstance(codigo, str) or not codigo.strip():
+            raise ValueError("O código do evento é obrigatório.")
+        self._codigo = codigo.strip().upper()  # somente leitura (RN01)
+        self._inscricoes = []
         self.titulo = titulo
         self.data_realizacao = data_realizacao
         self.duracao = duracao
         self.capacidade_maxima = capacidade_maxima
-        self._inscricoes = []
 
     @property
     def codigo(self):
         return self._codigo
-
-    @codigo.setter
-    def codigo(self, valor):
-        if not isinstance(valor, str) or not valor.strip():
-            raise ValueError("O código do evento é obrigatório.")
-        self._codigo = valor.strip().upper()
 
     @property
     def titulo(self):
@@ -44,7 +41,7 @@ class Evento(ABC):
 
     @data_realizacao.setter
     def data_realizacao(self, valor):
-        if not isinstance(valor, date):
+        if not isinstance(valor, date) or isinstance(valor, datetime):
             raise ValueError("A data de realização deve ser uma data válida.")
         self._data_realizacao = valor
 
@@ -66,6 +63,8 @@ class Evento(ABC):
     def capacidade_maxima(self, valor):
         if isinstance(valor, bool) or not isinstance(valor, int) or valor < 0:
             raise ValueError("A capacidade máxima deve ser um número inteiro não negativo.")
+        if valor < len(self.inscricoes_ativas):
+            raise ValueError("A capacidade não pode ser menor que o número de inscrições ativas.")
         self._capacidade_maxima = valor
 
     @property
@@ -87,7 +86,12 @@ class Evento(ABC):
         return False
 
     def adicionar_inscricao(self, inscricao):
-        if not self.verificar_disponibilidade():
+        # RN02 e RN03 também são protegidas no próprio domínio
+        if (
+            inscricao.evento is not self
+            or not self.verificar_disponibilidade()
+            or self.possui_inscricao_ativa(inscricao.participante)
+        ):
             return False
         self._inscricoes.append(inscricao)
         return True
@@ -294,7 +298,15 @@ class ApresentacaoOnline(ApresentacaoMusical):
     def url_transmissao(self, valor):
         if not isinstance(valor, str) or not valor.strip():
             raise ValueError("O endereço eletrônico de transmissão é obrigatório.")
+        if not ApresentacaoOnline.url_valida(valor):
+            raise ValueError("O endereço de transmissão deve começar com http:// ou https://.")
         self._url_transmissao = valor.strip()
+
+    @staticmethod
+    def url_valida(texto):
+        texto = texto.strip()
+        partes = urlparse(texto)
+        return partes.scheme in ("http", "https") and bool(partes.netloc) and " " not in texto
 
     def obter_link_transmissao(self):
         return self._url_transmissao
