@@ -69,23 +69,28 @@ class Evento(ABC):
         self._capacidade_maxima = valor
 
     @property
+    def inscricoes_ativas(self):
+        return [inscricao for inscricao in self._inscricoes if inscricao.ativa]
+
+    @property
     def vagas_disponiveis(self):
-        return self._capacidade_maxima - len(self._inscricoes)
+        # Somente inscrições ativas ocupam vagas (RN08)
+        return self._capacidade_maxima - len(self.inscricoes_ativas)
 
     def verificar_disponibilidade(self):
         return self.vagas_disponiveis > 0
+
+    def possui_inscricao_ativa(self, participante):
+        for inscricao in self._inscricoes:
+            if inscricao.ativa and inscricao.participante == participante:
+                return True
+        return False
 
     def adicionar_inscricao(self, inscricao):
         if not self.verificar_disponibilidade():
             return False
         self._inscricoes.append(inscricao)
         return True
-
-    def remover_inscricao(self, inscricao):
-        if inscricao in self._inscricoes:
-            self._inscricoes.remove(inscricao)
-            return True
-        return False
 
     @property
     @abstractmethod
@@ -195,12 +200,10 @@ class ApresentacaoMusical(Evento):
         qtd_artistas,
         duracao=0,
         capacidade_maxima=0,
-        transmissao_online=False,
     ):
         super().__init__(codigo, titulo, data_realizacao, duracao, capacidade_maxima)
         self.estilo_musical = estilo_musical
         self.qtd_artistas = qtd_artistas
-        self._transmissao_online = bool(transmissao_online)
 
     @property
     def categoria(self):
@@ -228,14 +231,15 @@ class ApresentacaoMusical(Evento):
 
     @property
     def transmissao_online(self):
-        return self._transmissao_online
+        # Apresentação comum não tem transmissão (RN07); ApresentacaoOnline sobrescreve
+        return False
 
     def calcular_custo_producao(self):
         return 0.0
 
     def get_detalhes(self):
         base = super().get_detalhes()
-        status_transmissao = "Sim" if self._transmissao_online else "Não"
+        status_transmissao = "Sim" if self.transmissao_online else "Não"
         return (
             f"{base}\n"
             f"Estilo musical: {self._estilo_musical}\n"
@@ -264,9 +268,12 @@ class ApresentacaoOnline(ApresentacaoMusical):
             qtd_artistas=qtd_artistas,
             duracao=duracao,
             capacidade_maxima=capacidade_maxima,
-            transmissao_online=True,
         )
         self.url_transmissao = url_transmissao
+
+    @property
+    def transmissao_online(self):
+        return True
 
     @property
     def url_transmissao(self):
