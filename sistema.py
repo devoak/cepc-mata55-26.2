@@ -181,3 +181,12 @@ class SistemaCEPC:
         if not evento.possui_inscricao_ativa(participante):
             raise ValueError("acesso negado: é preciso ter inscrição ativa neste evento.")
         return evento.obter_link_transmissao()
+
+    # ------------------- CUSTOS (Sprint 5: PB28 a PB30) -------------------
+
+    def estimar_custo_evento(self, cod_evento):
+        """Custo estimado de produção; a regra depende da categoria do evento (polimorfismo)."""
+        evento = self.buscar_evento_por_codigo(cod_evento)
+        if evento is None:
+            raise ValueError("o evento não foi encontrado.")
+        return evento.calcular_custo_producao()

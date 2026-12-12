@@ -22,6 +22,7 @@ class InterfaceAdministrador:
             print("7 - Consultar participantes cadastrados")
             print("8 - Consultar inscrições de um evento")
             print("9 - Cancelar uma inscrição")
+            print("10 - Estimar custo de produção de um evento")
             print("0 - Encerrar sessão e trocar de perfil")
 
             opcao = input("Escolha uma opção: ").strip()
@@ -44,6 +45,8 @@ class InterfaceAdministrador:
                 self.consultar_inscricoes_evento()
             elif opcao == "9":
                 self.cancelar_inscricao()
+            elif opcao == "10":
+                self.estimar_custo_evento()
             elif opcao == "0":
                 return
             else:
@@ -229,3 +232,18 @@ class InterfaceAdministrador:
             f"Evento: {inscricao.evento.titulo} | "
             f"Vagas disponíveis agora: {inscricao.evento.vagas_disponiveis}"
         )
+
+    # ------------------- CUSTOS (Sprint 5: PB28, PB29, PB30) -------------------
+
+    def estimar_custo_evento(self):
+        print("\n--- Estimativa de Custo de Produção ---")
+        codigo = entrada.ler_texto_obrigatorio("Informe o código do evento: ")
+        try:
+            self._sistema.estimar_custo_evento(codigo)
+        except ValueError:
+            print(f"Evento com código '{codigo.strip().upper()}' não encontrado.")
+            return
+
+        evento = self._sistema.buscar_evento_por_codigo(codigo)
+        print(f"\nEvento: {evento.titulo} ({evento.categoria})")
+        print(f"Custo estimado de produção: {evento.get_custo_formatado()}")

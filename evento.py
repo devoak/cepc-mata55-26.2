@@ -99,8 +99,14 @@ class Evento(ABC):
 
     @abstractmethod
     def calcular_custo_producao(self):
-        # Regra detalhada de custos será implementada no Sprint 5 (PB28 a PB30)
+        # Cada categoria aplica sua própria regra de custo (PB28 a PB30)
         pass
+
+    def get_custo_formatado(self):
+        """Custo em reais com duas casas decimais, ex.: R$ 1.250,50."""
+        valor = f"{self.calcular_custo_producao():,.2f}"
+        valor = valor.replace(",", "X").replace(".", ",").replace("X", ".")
+        return f"R$ {valor}"
 
     def get_detalhes(self):
         data_formatada = self._data_realizacao.strftime("%d/%m/%Y")
@@ -137,6 +143,8 @@ class Evento(ABC):
 
 class Exposicao(Evento):
     CATEGORIA = "Exposição"
+    CUSTO_POR_SALA = 500.00
+    CUSTO_POR_OBRA = 100.00
 
     def __init__(
         self,
@@ -177,7 +185,8 @@ class Exposicao(Evento):
         self._qtd_obras = valor
 
     def calcular_custo_producao(self):
-        return 0.0
+        # PB28: R$ 500,00 por sala utilizada + R$ 100,00 por obra exposta
+        return self._qtd_salas * Exposicao.CUSTO_POR_SALA + self._qtd_obras * Exposicao.CUSTO_POR_OBRA
 
     def get_detalhes(self):
         base = super().get_detalhes()
@@ -190,6 +199,7 @@ class Exposicao(Evento):
 
 class ApresentacaoMusical(Evento):
     CATEGORIA = "Apresentação Musical"
+    CUSTO_POR_ARTISTA = 800.00
 
     def __init__(
         self,
@@ -235,7 +245,8 @@ class ApresentacaoMusical(Evento):
         return False
 
     def calcular_custo_producao(self):
-        return 0.0
+        # PB29: R$ 800,00 por artista participante (também vale para ApresentacaoOnline)
+        return self._qtd_artistas * ApresentacaoMusical.CUSTO_POR_ARTISTA
 
     def get_detalhes(self):
         base = super().get_detalhes()
@@ -291,6 +302,7 @@ class ApresentacaoOnline(ApresentacaoMusical):
 
 class Oficina(Evento):
     CATEGORIA = "Oficina"
+    CUSTO_POR_HORA_PRATICA = 120.00
 
     def __init__(
         self,
@@ -343,7 +355,8 @@ class Oficina(Evento):
         self._horas_praticas = valor
 
     def calcular_custo_producao(self):
-        return 0.0
+        # PB30: R$ 120,00 por hora de atividade prática
+        return self._horas_praticas * Oficina.CUSTO_POR_HORA_PRATICA
 
     def get_detalhes(self):
         base = super().get_detalhes()
