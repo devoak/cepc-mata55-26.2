@@ -12,7 +12,7 @@ Product Backlog ou das Histórias de Usuário, o código segue os documentos do 
 | 5 | `transmissaoOnline: bool` junto com a subclasse `ApresentacaoOnline`. | RN07: só apresentação com transmissão tem endereço | `transmissao_online` é derivado da classe: `False` em `ApresentacaoMusical`, `True` em `ApresentacaoOnline`. | Resolvido |
 | 6 | `InterfaceParticipante` sem "visualizar detalhes e vagas"; `consultarEventosDisponiveis` sugere filtrar só eventos com vaga. | PB11, PB12, item 3.4 | Há a opção de detalhes. A programação lista todos os eventos com a quantidade de vagas. | Resolvido |
 | 7 | `SistemaCEPC` sem consultas de inscrições por evento e por participante, e sem link protegido. | PB21, PB23, PB26, PB27, HU-A09, RN05 | `consultar_inscricoes_evento`, `consultar_inscricoes_participante`, `cancelar_inscricao`, `cancelar_inscricao_propria` e `obter_link_transmissao` (Sprint 4). | Resolvido no Sprint 4 |
-| 7b | Sem operações para consultas externas somente leitura. | PB31, PB32 | Ainda não implementado. | Pendente (Sprint 6) |
+| 7b | Sem operações para consultas externas somente leitura. | PB31, PB32 | Classe `ConsultaExterna` (dados básicos, quantidade de vagas e existência de vaga). | Resolvido no Sprint 6 |
 | 7c | `estimarCustoEvento` existe no UML; os custos retornavam 0.0. | PB28 a PB30 | `SistemaCEPC.estimar_custo_evento` e `calcular_custo_producao` em cada categoria. | Resolvido no Sprint 5 |
 | 8 | `cadastrarEvento` e `cadastrarParticipante` retornam `void`. | HU-A01, HU-A07: informar se o cadastro foi concluído ou recusado | Retornam `bool`. | Resolvido |
 | 9 | Falta o passo de identificar o participante pelo código. | PB36 | Em `MenuInicial`: só entra quem foi cadastrado pelo administrador. | Resolvido |
